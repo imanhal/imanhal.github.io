@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="news-post-page">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control | Manhal Alhilali</title>
+  <meta name="description" content="I presented a real-case SCALE-SDM simulation of the 2012 Kameoka heavy-rain event at the MS8 Cross-Project Workshop in Tokyo, asking what explicit particle-based microphysics adds to the question of weather controllability.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://imanhal.github.io/news/ms8-cross-project-workshop-2026/">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control | Manhal Alhilali</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling." />
+<meta property="og:description" content="I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling." />
+<link rel="canonical" href="https://imanhal.github.io/news/ms8-cross-project-workshop-2026/" />
+<meta property="og:url" content="https://imanhal.github.io/news/ms8-cross-project-workshop-2026/" />
+<meta property="og:site_name" content="Manhal Alhilali" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-17T04:10:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-09-17T04:10:00+00:00","datePublished":"2026-09-17T04:10:00+00:00","description":"I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling.","headline":"Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control","mainEntityOfPage":{"@type":"WebPage","@id":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"},"url":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="/assets/img/background-optimized.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261218deck1">
+  <link rel="stylesheet" href="/assets/css/vendors.min.css">
+
+  <script>
+  /* Apply saved theme + language synchronously before paint to avoid FOUC.
+     Defaults: Adaptive (light on devices set to light, dark otherwise,
+     including browsers that report no appearance), English.
+     data-theme-mode holds the choice, .light-theme the resulting theme. */
+  window.siteTheme = (function () {
+    var root = document.documentElement;
+    var lightDevice = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    function savedMode() {
+      try {
+        // site-theme is the key of the former two-way button, where "light" was
+        // not meant for dark devices, so only its "dark" is carried over.
+        return localStorage.getItem('site-theme-mode') ||
+          (localStorage.getItem('site-theme') === 'dark' ? 'dark' : 'adaptive');
+      } catch (e) { return 'adaptive'; }
+    }
+    function apply(mode) {
+      var light = mode === 'light' || (mode === 'adaptive' && !!lightDevice && lightDevice.matches);
+      root.setAttribute('data-theme-mode', mode);
+      root.classList.toggle('light-theme', light);
+    }
+    apply(savedMode());
+    if (lightDevice && lightDevice.addEventListener) {
+      lightDevice.addEventListener('change', function () { apply(root.getAttribute('data-theme-mode')); });
+    }
+    return {
+      set: function (mode) {
+        try { localStorage.setItem('site-theme-mode', mode); } catch (e) {}
+        apply(mode);
+      }
+    };
+  })();
+
+  /* Language: adaptive (the language of the visitor's device, default), en, ar or ja.
+     data-lang-choice holds the choice, lang and dir the resulting language.
+     Common languages have stored AI translations, see scripts/translate_site.py. */
+  window.siteLang = (function () {
+    var root = document.documentElement;
+    var storedLangs = 'ar ja zh-CN zh-TW ko hi id ms my fr de es it pl'.split(' ');
+    var stored;
+    var fontsLoaded = false;
+    function loadFonts() {
+      if (fontsLoaded) return;
+      fontsLoaded = true;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap';
+      document.head.appendChild(link);
+    }
+    function deviceLang() {
+      var tag = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      var base = tag.toLowerCase().split('-')[0];
+      if (base === 'zh') return /hant|tw|hk|mo/i.test(tag) ? 'zh-TW' : 'zh-CN';
+      if (base === 'nb' || base === 'nn') return 'no';
+      return base;
+    }
+    function apply(choice) {
+      var lang = choice === 'adaptive' ? deviceLang() : choice;
+      root.setAttribute('data-lang-choice', choice);
+      root.setAttribute('lang', lang);
+      stored = storedLangs.indexOf(lang) === -1 ? Promise.resolve({})
+        : fetch('/assets/i18n/' + lang + '.json')
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .catch(function () { return {}; });
+      root.setAttribute('dir', /^(ar|ckb|dv|fa|he|iw|nqo|ps|sd|ug|ur|yi)$/.test(lang) ? 'rtl' : 'ltr');
+      if (lang === 'ar' || lang === 'ja') loadFonts();
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    apply(/^(en|ar|ja)$/.test(saved) ? saved : 'adaptive');
+    return { apply: apply, loadFonts: loadFonts, stored: function () { return stored; } };
+  })();
+</script>
+
+
+  <style>
+    html.news-post-page {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body.news-post-page-body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: visible;
+    }
+  </style>
+</head>
+
+<body class="news-post-page-body">
+  <div class="page-toolbar" role="group" aria-label="Site preferences">
+  <div class="lang-toggle-wrap">
+    <button type="button" class="theme-toggle page-toolbar-button" id="theme-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme" title="Choose theme">
+      <svg class="theme-toggle-icon theme-toggle-icon--adaptive" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle>
+  <path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18v-5.2a3.8 3.8 0 0 1 0-7.6Z"></path>
+  <path fill="currentColor" stroke="none" d="M12 8.2a3.8 3.8 0 0 1 0 7.6Z"></path></svg>
+      <svg class="theme-toggle-icon theme-toggle-icon--moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+      <svg class="theme-toggle-icon theme-toggle-icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle>
+  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+    </button>
+    <div class="lang-menu" id="theme-menu" role="menu" aria-label="Theme" aria-hidden="true">
+      <button class="lang-menu-item" role="menuitemradio" type="button" data-set-theme="adaptive">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle>
+  <path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18v-5.2a3.8 3.8 0 0 1 0-7.6Z"></path>
+  <path fill="currentColor" stroke="none" d="M12 8.2a3.8 3.8 0 0 1 0 7.6Z"></path></svg>
+        <span class="lang-menu-text">Adaptive</span>
+      </button>
+      <button class="lang-menu-item" role="menuitemradio" type="button" data-set-theme="light">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle>
+  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        <span class="lang-menu-text">Light</span>
+      </button>
+      <button class="lang-menu-item" role="menuitemradio" type="button" data-set-theme="dark">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+        <span class="lang-menu-text">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="lang-toggle-wrap">
+    <button type="button" class="lang-toggle page-toolbar-button" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Switch language" title="Switch language">
+      <svg class="lang-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3M11.5 5c-1.2 4-4 7.2-8 9M5 8.5c1.3 2.4 3.2 4.2 5.6 5.5M12 22l5-11 5 11M13.9 18h6.2"/></svg>
+      <span class="lang-toggle-label" id="lang-toggle-label" aria-hidden="true">EN</span>
+      <span class="lang-toggle-spinner" aria-hidden="true"></span>
+    </button>
+    <div class="lang-menu" id="lang-menu" role="menu" aria-hidden="true">
+      <button class="lang-menu-item" role="menuitem" type="button" data-set-lang="adaptive">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <span class="lang-menu-text">Adaptive</span>
+        <svg class="lang-menu-mt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>machine translated</title><path d="M2 5h12M8 2v3M11.5 5c-1.2 4-4 7.2-8 9M5 8.5c1.3 2.4 3.2 4.2 5.6 5.5M12 22l5-11 5 11M13.9 18h6.2"/></svg>
+      </button>
+      <button class="lang-menu-item" role="menuitem" type="button" data-set-lang="en">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <span class="lang-menu-text">English</span>
+      </button>
+      <button class="lang-menu-item" role="menuitem" type="button" data-set-lang="ar">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <span class="lang-menu-text">العربية</span>
+        <svg class="lang-menu-mt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>machine translated</title><path d="M2 5h12M8 2v3M11.5 5c-1.2 4-4 7.2-8 9M5 8.5c1.3 2.4 3.2 4.2 5.6 5.5M12 22l5-11 5 11M13.9 18h6.2"/></svg>
+      </button>
+      <button class="lang-menu-item" role="menuitem" type="button" data-set-lang="ja">
+        <span class="lang-menu-tick" aria-hidden="true">✓</span>
+        <span class="lang-menu-text">日本語</span>
+        <svg class="lang-menu-mt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>machine translated</title><path d="M2 5h12M8 2v3M11.5 5c-1.2 4-4 7.2-8 9M5 8.5c1.3 2.4 3.2 4.2 5.6 5.5M12 22l5-11 5 11M13.9 18h6.2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Theme menu + language menu (device language / EN / AR / JA) + on-the-fly machine translation
+     (see "language + translation" below). Persists choices to localStorage. */
+  (function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeMenu = document.getElementById('theme-menu');
+    var langBtn = document.getElementById('lang-toggle');
+    var langLabel = document.getElementById('lang-toggle-label');
+    var langMenu = document.getElementById('lang-menu');
+
+    /* ---------- popover menus (theme, language) ---------- */
+    function initMenu(btn, menu, onPick) {
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('is-open', open);
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('is-open')); });
+      menu.addEventListener('click', function (ev) {
+        var item = ev.target.closest('.lang-menu-item');
+        if (!item) return;
+        setOpen(false);
+        onPick(item);
+      });
+      document.addEventListener('click', function (ev) {
+        if (!menu.contains(ev.target) && !btn.contains(ev.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') setOpen(false);
+      });
+    }
+
+    /* ---------- theme ---------- */
+    function syncTheme() {
+      if (!themeMenu) return;
+      var mode = document.documentElement.getAttribute('data-theme-mode');
+      themeMenu.querySelectorAll('.lang-menu-item').forEach(function (item) {
+        var active = item.getAttribute('data-set-theme') === mode;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    }
+    syncTheme();
+    initMenu(themeBtn, themeMenu, function (item) {
+      window.siteTheme.set(item.getAttribute('data-set-theme'));
+      syncTheme();
+    });
+
+    /* ---------- language + translation ----------
+       Stored AI translations first (assets/i18n, filled by
+       scripts/translate_site.py). Texts and languages without one go to
+       https://translate.googleapis.com/translate_a/single, the backend of
+       translate.google.com: no API key and the most languages, but it refuses a
+       network that asks too much. Its answers are cached per target language. */
+    var GT_ENDPOINT = 'https://translate.googleapis.com/translate_a/single';
+    var BATCH_CHAR_LIMIT = 1800;
+    var MAX_CONCURRENT_REQUESTS = 4;
+    var REQUEST_TIMEOUT = 8000;  // ms
+    var BUTTON_LABELS = { en: 'EN', ar: 'ع', ja: '日' };
+    var JAPANESE = /[぀-ゟ゠-ヿ一-鿿]/;  // Hiragana, Katakana, CJK ideographs
+    var CACHE_VERSION = 'v4';
+
+    var originalTextMap = new Map();  // translated node -> its original textContent
+    var stored = {};  // AI translations into the current language
+    var cache = {};  // Google translations into the current language
+    var passes = Promise.resolve();  // translation passes, one after the other
+    var translationRun = 0;  // goes up with every language change; older runs stop
+
+    function cacheKey(lang) {
+      return 'site-translation-cache-' + lang + '-' + CACHE_VERSION;
+    }
+    function readCache(lang) {
+      try { return JSON.parse(localStorage.getItem(cacheKey(lang)) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function writeCache(lang) {
+      try { localStorage.setItem(cacheKey(lang), JSON.stringify(cache)); }
+      catch (e) {}
+    }
+
+    function syncLang() {
+      var lang = document.documentElement.lang;
+      var choice = document.documentElement.getAttribute('data-lang-choice');
+      if (langLabel) langLabel.textContent = BUTTON_LABELS[lang];  // adaptive shows the symbol
+      if (!langMenu) return;
+      langMenu.querySelectorAll('.lang-menu-item').forEach(function (item) {
+        item.classList.toggle('is-active', item.getAttribute('data-set-lang') === choice);
+      });
+    }
+
+    function setBusy(busy) {
+      if (langBtn) langBtn.classList.toggle('is-busy', busy);
+    }
+
+    /* Texts that are not translated yet. */
+    function collectTextNodes() {
+      var walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode: function (node) {
+            var text = node.textContent.trim();
+            if (text.length < 2) return NodeFilter.FILTER_REJECT;
+            if (!/[a-zA-Z]/.test(text)) return NodeFilter.FILTER_REJECT;
+            var p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            var tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'KBD' || tag === 'PRE') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            // #txt-rotate types its text letter by letter, see refreshTypingRotator.
+            if (p.closest('.page-toolbar, .item-code, .no-translate, #txt-rotate')) return NodeFilter.FILTER_REJECT;
+            if (originalTextMap.has(node)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      document.querySelectorAll('input[placeholder]').forEach(function (input) {
+        var hint = input.getAttributeNode('placeholder');
+        if (!originalTextMap.has(hint)) nodes.push(hint);
+      });
+      return nodes;
+    }
+
+    /* Return true when text is already in the target language so we can skip
+       a wasted round trip (and avoid potential garbled output). */
+    function alreadyInTargetLang(text, target) {
+      if (target === 'ar') {
+        return /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(text);
+      }
+      if (target === 'ja') return JAPANESE.test(text);
+      return false;
+    }
+
+    /* Ask Google for one translation. Rejects when the service refuses (429) or
+       cannot be reached. sl=auto lets it detect the source language, which the
+       Rain-C news titles need because they are Japanese rather than English. */
+    function askGoogle(text, target) {
+      var url = GT_ENDPOINT + '?client=gtx&sl=auto&tl=' + target + '&dt=t&q=' + encodeURIComponent(text);
+      return fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT) })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+        .then(function (data) {
+          if (!data || !Array.isArray(data[0])) throw new Error('no translation returned');
+          return data[0].map(function (item) { return (item && item[0]) || ''; }).join('');
+        });
+    }
+
+    /* Run worker on every item, `limit` at a time. After a failure no new item
+       starts, so a refusal never turns into a flood of further requests; the
+       ones already under way may still finish. */
+    function runPool(items, limit, worker) {
+      return new Promise(function (resolve, reject) {
+        var next = 0;
+        var active = 0;
+        var failure = null;
+        function finish() {
+          active -= 1;
+          step();
+        }
+        function step() {
+          while (!failure && active < limit && next < items.length) {
+            active += 1;
+            worker(items[next], next).catch(function (err) { failure = err; }).then(finish);
+            next += 1;
+          }
+          if (active > 0) return;
+          if (failure) reject(failure);
+          else resolve();
+        }
+        step();
+      });
+    }
+
+    function translateEach(texts, target) {
+      var out = texts.slice();
+      return runPool(texts, MAX_CONCURRENT_REQUESTS, function (text, i) {
+        if (alreadyInTargetLang(text, target)) return Promise.resolve();
+        return askGoogle(text, target).then(function (t) { out[i] = t || text; });
+      }).then(function () { return out; });
+    }
+
+    function translateBatch(texts, target) {
+      return askGoogle(texts.join('\n'), target).then(function (all) {
+        var segs = all.split('\n');
+        // Google sometimes merges lines; only then ask for each text on its own.
+        return segs.length === texts.length ? segs : translateEach(texts, target);
+      });
+    }
+
+    function translateAndCache(texts, target, run) {
+      return translateBatch(texts, target).then(function (translations) {
+        if (run !== translationRun) throw new Error('language changed');
+        texts.forEach(function (text, i) { if (translations[i]) cache[text] = translations[i]; });
+        writeCache(target);
+        return translations;
+      });
+    }
+
+    /* The translation of a text if no service is needed for it. */
+    function known(text, target) {
+      if (/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(text)) {
+        return new Date(text).toLocaleDateString(target, { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+      return stored[text] || cache[text];
+    }
+
+    function makeBatches(items) {
+      var batches = [];
+      var current = [];
+      var currentLen = 0;
+      for (var i = 0; i < items.length; i += 1) {
+        var itemLen = items[i].key.length + 1;
+        if (currentLen + itemLen > BATCH_CHAR_LIMIT && current.length > 0) {
+          batches.push(current);
+          current = [];
+          currentLen = 0;
+        }
+        current.push(items[i]);
+        currentLen += itemLen;
+      }
+      if (current.length > 0) batches.push(current);
+      return batches;
+    }
+
+    /* Swap in a translation but keep the spaces around the original text. */
+    function setNodeText(node, text) {
+      var original = node.textContent;
+      originalTextMap.set(node, original);
+      node.textContent = original.match(/^\s*/)[0] + text + original.match(/\s*$/)[0];
+    }
+
+    /* Most of the page is older news and journal entries that few visitors open.
+       Google is only asked for texts that are visible, and never for the names
+       of people: those are stored by hand or stay as they are. */
+    function translateNodes(nodes, target, run) {
+      var toTranslate = [];
+      nodes.forEach(function (node) {
+        // One line per text: batches are joined and split on line breaks.
+        var key = node.textContent.trim().replace(/\s+/g, ' ');
+        // Rain-C titles, for example, are Japanese already.
+        if (alreadyInTargetLang(key, target)) return;
+        var text = known(key, target);
+        var parent = node.parentElement || node.ownerElement;
+        if (text) setNodeText(node, text);
+        else if (!parent.closest('.person-name') && (!parent.checkVisibility || parent.checkVisibility())) toTranslate.push({ node: node, key: key });
+      });
+
+      return runPool(makeBatches(toTranslate), MAX_CONCURRENT_REQUESTS, function (batch) {
+        var texts = batch.map(function (item) { return item.key; });
+        return translateAndCache(texts, target, run).then(function (translations) {
+          batch.forEach(function (item, i) {
+            if (translations[i]) setNodeText(item.node, translations[i]);
+          });
+        });
+      });
+    }
+
+    function translatePass(target, run) {
+      passes = passes.then(function () {
+        if (run === translationRun) return translateNodes(collectTextNodes(), target, run);
+      });
+      return passes;
+    }
+
+    var revealTimer = null;
+    var revealWatcher = new MutationObserver(function () {
+      if (revealTimer) return;
+      revealTimer = setTimeout(function () {
+        revealTimer = null;
+        var run = translationRun;
+        translatePass(document.documentElement.lang, run).catch(function () {
+          if (run === translationRun) revealWatcher.disconnect();
+        });
+      }, 150);
+    });
+
+    function untranslate() {
+      originalTextMap.forEach(function (original, node) {
+        node.textContent = original;
+      });
+      originalTextMap.clear();
+    }
+
+    function refreshTypingRotator(target, run) {
+      var el = document.getElementById('txt-rotate');
+      if (!el) return Promise.resolve();
+      if (!el.hasAttribute('data-rotate-original')) {
+        el.setAttribute('data-rotate-original', el.getAttribute('data-rotate') || '[]');
+      }
+      var originalJson = el.getAttribute('data-rotate-original') || '[]';
+      var originalStrings;
+      try { originalStrings = JSON.parse(originalJson); }
+      catch (e) { return Promise.resolve(); }
+      if (!Array.isArray(originalStrings)) return Promise.resolve();
+
+      function applyStrings(strings) {
+        if (!window.TxtRotate) {
+          el.setAttribute('data-rotate', JSON.stringify(strings));
+          return;
+        }
+        var clone = el.cloneNode(false);
+        clone.setAttribute('data-rotate', JSON.stringify(strings));
+        clone.innerHTML = '';
+        el.parentNode.replaceChild(clone, el);
+        var period = parseInt(clone.getAttribute('data-period'), 10) || 2000;
+        try { new window.TxtRotate(clone, strings, period); } catch (e) {}
+        el = clone;
+      }
+
+      if (target === 'en') {
+        applyStrings(originalStrings);
+        return Promise.resolve();
+      }
+      return passes.then(function () {
+        if (run !== translationRun) return;
+        var texts = originalStrings.map(function (s) { return known(s, target); });
+        if (texts.every(Boolean)) applyStrings(texts);
+        else return translateAndCache(originalStrings, target, run).then(applyStrings, function () {});
+      });
+    }
+
+    /* The turning circle is only for a visitor who picked a language; on page load
+       the translation replaces the English quietly. If Google refuses, texts that
+       have a translation keep it; with none at all the page goes back to English,
+       and the next visit tries again. */
+    function translatePage(picked) {
+      var root = document.documentElement;
+      var lang = root.lang;
+      translationRun += 1;
+      var run = translationRun;
+      cache = readCache(lang);
+      setBusy(picked);
+      passes = window.siteLang.stored().then(function (texts) {
+        if (run === translationRun) stored = texts;
+      });
+      revealWatcher.observe(document.body, { subtree: true, attributeFilter: ['class', 'open', 'hidden'] });
+      Promise.all([refreshTypingRotator(lang, run), translatePass(lang, run)]).then(function () {
+        if (run === translationRun) setBusy(false);
+      }, function () {
+        if (run !== translationRun) return;
+        revealWatcher.disconnect();
+        setBusy(false);
+        if (Object.keys(stored).length + Object.keys(cache).length === 0) {
+          untranslate();
+          root.lang = 'en';
+          root.dir = 'ltr';
+          syncLang();
+        }
+      });
+    }
+
+    function setLang(choice) {
+      // Reset DOM to English first so we don't translate Arabic into Japanese.
+      revealWatcher.disconnect();
+      untranslate();
+      try { localStorage.setItem('site-lang', choice); } catch (e) {}
+      window.siteLang.apply(choice);
+      syncLang();
+
+      if (document.documentElement.lang === 'en') {
+        translationRun += 1;
+        setBusy(false);
+        refreshTypingRotator('en');
+        return;
+      }
+      translatePage(true);
+    }
+
+    // The menu names العربية and 日本語 use the Arabic and Japanese webfonts.
+    if (langBtn) {
+      ['pointerenter', 'focus', 'click'].forEach(function (type) {
+        langBtn.addEventListener(type, window.siteLang.loadFonts, { once: true });
+      });
+    }
+    initMenu(langBtn, langMenu, function (item) {
+      setLang(item.getAttribute('data-set-lang'));
+    });
+
+    /* ---------- initial state on page load ---------- */
+    function runInitialTranslation() {
+      // After the other scripts have folded the older news and journal entries.
+      setTimeout(function () {
+        if (document.documentElement.lang !== 'en') translatePage(false);
+      }, 0);
+    }
+    syncLang();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runInitialTranslation, { once: true });
+    } else {
+      runInitialTranslation();
+    }
+  })();
+</script>
+
+  <div class="layout">
+    <section class="card neumorphism-card-big">
+      <h1 class="title">Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control</h1>
+      
+        <p class="news-post-summary">I presented a real-case SCALE-SDM simulation of the 2012 Kameoka heavy-rain event at the MS8 Cross-Project Workshop in Tokyo, asking what explicit particle-based microphysics adds to the question of weather controllability.</p>
+      
+      <p class="news-post-date">September 17, 2026</p>
+      <div class="description">
+        <p>I took part in the <strong>MS8 Cross-Project Workshop on Weather Prediction and Control</strong>, held at the <strong>University of Tokyo, Hongo Campus</strong> (Faculty of Engineering Bldg. No. 1) from <strong>15–17 September 2026</strong>. The workshop is supported by the <strong>JST Moonshot R&amp;D Program</strong> (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling.</p>
+
+<p>My talk in the <strong>“Advanced Atmospheric Modeling”</strong> session was titled:</p>
+
+<p><strong>Toward weather controllability with explicit microphysics: a real-case SCALE-SDM simulation of the 2012 Kameoka heavy-rain event</strong></p>
+
+<p>Most work on weather controllability so far has leaned on models with bulk microphysics parameterizations, where the droplet and ice populations are represented through assumed size distributions. My talk looked at what changes when the microphysics is made <strong>explicit</strong> instead — using the <strong>Super-Droplet Method (SDM)</strong>, a particle-based Lagrangian scheme, within <strong>SCALE-SDM</strong>, and applying it not to an idealized setup but to a <strong>real heavy-rain case</strong>: the 2012 Kameoka event.</p>
+
+<p>Moving from idealized experiments to a real case is a significant step for this line of work. It means confronting realistic terrain, nested domains at convection-resolving resolution, and observed forcing, all while carrying the substantial computational cost of tracking super-droplets through a full real-case simulation. I presented the simulation design and the first results from this setup, and discussed how explicitly resolved microphysics sharpens the questions we can ask about where, when, and how strongly a convective rainfall system might realistically be influenced.</p>
+
+<p>It was a valuable session for our group in particular — my colleagues from the <strong>Shima Research Group</strong> presented immediately after me, with <strong>Inyeob La</strong> on coupling SPRINTARS with the Super-Droplet Method for real-case cloud simulations against EarthCARE observations, and <strong>Chongzhi Yin</strong> on targeted reconstruction of cloud-particle histories in SCALE-SDM.</p>
+
+<p>Across the three days it was genuinely useful to see the control problem approached from so many directions at once — from AI weather models and ensemble control theory through to evacuation behaviour and socio-economic impact assessment — and to discuss where explicit cloud microphysics fits into that bigger picture.</p>
+
+<figure style="margin:1.25rem 0; text-align:center;">
+  <a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ms8workshop26/workshop-highlights" target="_blank" rel="noreferrer" class="skip-external-icon" title="See more photos on the workshop highlights page">
+    <img src="/assets/img/blog/ms8-workshop-2026-group-photo.webp" alt="Participants of the MS8 Cross-Project Workshop on Weather Prediction and Control at the University of Tokyo" style="width:min(100%,38rem);height:auto;border-radius:0.9rem;box-shadow:0 0.35rem 0.95rem rgba(0,0,0,0.33);display:block;margin:0 auto;" loading="lazy" decoding="async" />
+  </a>
+  <figcaption style="opacity:0.82;font-size:0.92rem;margin-top:0.5rem;text-align:center;">Workshop participants at the University of Tokyo, Hongo Campus. Photo courtesy of the <a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ms8workshop26/workshop-highlights" target="_blank" rel="noreferrer">MS8 workshop organisers</a>.</figcaption>
+</figure>
+
+<h2 id="official-links">Official links</h2>
+
+<ul>
+  <li><a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ms8workshop26/home">MS8 Cross-Project Workshop on Weather Prediction and Control</a></li>
+  <li><a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ms8workshop26/programme">Workshop programme</a></li>
+  <li><a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ms8workshop26/workshop-highlights">Workshop highlights and photos</a></li>
+</ul>
+
+      </div>
+      <p>
+        <a id="back-to-news-link" class="highlight-link" href="/#news">Back to News</a>
+      </p>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var backLink = document.getElementById('back-to-news-link');
+      if (!backLink) {
+        return;
+      }
+
+      backLink.addEventListener('click', function (event) {
+        if (!document.referrer || window.history.length <= 1) {
+          return;
+        }
+
+        try {
+          var refUrl = new URL(document.referrer);
+          if (refUrl.origin === window.location.origin) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch (err) {
+          // Fall back to regular href navigation.
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
