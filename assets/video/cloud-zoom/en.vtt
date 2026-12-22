@@ -1,0 +1,159 @@
+WEBVTT
+
+NOTE English. Made by tools/make_subtitles.py from tools/film/captions.json
+
+1
+00:00:00.900 --> 00:00:04.600
+What is a cloud made of?
+
+2
+00:00:08.000 --> 00:00:12.100
+Near the top of this one it is −15 °C.
+
+3
+00:00:14.400 --> 00:00:18.200
+Up close, the white turns into drops.
+
+4
+00:00:18.900 --> 00:00:24.100
+About 100 droplets in each cubic centimetre.
+Almost all the rest is air.
+
+5
+00:00:29.500 --> 00:00:34.800
+One droplet, a fiftieth of a millimetre wide.
+Even at −15 °C it is liquid.
+
+6
+00:00:35.200 --> 00:00:40.600
+It formed on a soluble particle, such as
+a grain of salt, which has dissolved in it.
+
+7
+00:00:43.400 --> 00:00:49.600
+This one also holds a grain of desert dust.
+Dust does not dissolve, and ice can start on it.
+
+8
+00:00:52.900 --> 00:00:55.900
+On the grain, a first speck of ice forms.
+
+9
+00:00:56.100 --> 00:01:00.100
+Here, only about one droplet in
+a few million freezes this way.
+
+10
+00:01:01.500 --> 00:01:06.400
+In water the molecules are in disorder.
+In ice each one holds on to four others, in rings of six.
+
+11
+00:01:07.900 --> 00:01:11.500
+One water molecule.
+
+12
+00:01:18.700 --> 00:01:24.100
+Some minutes later: a snow crystal.
+Its six-fold shape comes from the rings of six.
+
+13
+00:01:25.500 --> 00:01:29.100
+1 cubic centimetre: 100 droplets
+
+14
+00:01:30.500 --> 00:01:33.500
+1 cubic metre: 100 million droplets
+
+15
+00:01:35.500 --> 00:01:39.700
+One box of a cloud model, 62.5 metres wide:
+24 trillion droplets
+
+16
+00:01:39.900 --> 00:01:43.300
+A whole cloud holds more
+than any computer can follow.
+
+17
+00:01:43.700 --> 00:01:48.100
+So the model follows only some of the
+particles, and each one stands for many.
+
+18
+00:01:48.400 --> 00:01:53.000
+Each is a super-droplet.
+× N says how many real particles it stands for.
+
+19
+00:01:53.300 --> 00:01:56.700
+128 super-droplets stand
+for all particles in the box.
+
+20
+00:01:56.900 --> 00:02:00.800
+Each one moves and grows like a
+real particle, and some freeze.
+
+21
+00:02:02.900 --> 00:02:06.200
+The same cloud, as super-droplets.
+
+22
+00:02:07.400 --> 00:02:12.800
+What does the model store for each super-droplet?
+A short list of numbers.
+
+23
+00:02:13.000 --> 00:02:18.400
+Ours began below the cloud:
+a tiny salty drop with a grain of dust in it.
+
+24
+00:02:18.600 --> 00:02:23.800
+In rising air, vapour condenses on it.
+It grows into a cloud droplet.
+
+25
+00:02:24.000 --> 00:02:27.800
+In drier air, some of the water evaporates.
+
+26
+00:02:28.000 --> 00:02:32.800
+Its grain of dust freezes water at −15.12 °C.
+There it turns to ice.
+
+27
+00:02:33.000 --> 00:02:38.800
+Vapour builds a crystal.
+The model keeps its width, its height and its density.
+
+28
+00:02:39.000 --> 00:02:44.400
+Riming: droplets freeze onto it.
+This one has caught 2,700.
+
+29
+00:02:44.600 --> 00:02:49.800
+Two super-droplets in the same box.
+Chance decides whether their crystals collide and stick.
+
+30
+00:02:50.000 --> 00:02:54.600
+If they do, real crystals join in
+pairs, as many as the smaller number.
+
+31
+00:02:54.800 --> 00:03:00.400
+Ours still stands for 365,618, now pairs of crystals.
+The other keeps the rest: 177,243.
+
+32
+00:03:00.600 --> 00:03:05.400
+On the way down it catches droplets,
+becomes graupel, melts, and falls out as rain.
+
+33
+00:03:05.600 --> 00:03:09.800
+From tiny drop to raindrop it stays one super-droplet.
+Only its numbers change.

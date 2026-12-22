@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.600
+Di che cosa è fatta una nuvola?
+
+2
+00:00:08.000 --> 00:00:12.100
+Vicino alla cima di questa ci sono −15 °C.
+
+3
+00:00:14.400 --> 00:00:18.200
+Da vicino, il bianco diventa goccioline.
+
+4
+00:00:18.900 --> 00:00:24.100
+Circa 100 goccioline in ogni centimetro cubo.
+Quasi tutto il resto è aria.
+
+5
+00:00:29.500 --> 00:00:34.800
+Una gocciolina, larga un cinquantesimo di millimetro.
+Anche a −15 °C è liquida.
+
+6
+00:00:35.200 --> 00:00:40.600
+Si è formata su una particella solubile,
+come un granello di sale, che vi si è disciolta.
+
+7
+00:00:43.400 --> 00:00:49.600
+Questa contiene anche un granello di polvere del deserto.
+Non si scioglie, e su di esso può formarsi il ghiaccio.
+
+8
+00:00:52.900 --> 00:00:55.900
+Sul granello si forma un primo germe di ghiaccio.
+
+9
+00:00:56.100 --> 00:01:00.100
+Qui solo una gocciolina su qualche milione
+gela in questo modo.
+
+10
+00:01:01.500 --> 00:01:06.400
+Nell’acqua le molecole sono in disordine. Nel ghiaccio
+ognuna è legata ad altre quattro, in anelli di sei.
+
+11
+00:01:07.900 --> 00:01:11.500
+Una molecola d’acqua.
+
+12
+00:01:18.700 --> 00:01:24.100
+Qualche minuto dopo: un cristallo di neve.
+La sua forma a sei punte viene dagli anelli di sei.
+
+13
+00:01:25.500 --> 00:01:29.100
+1 centimetro cubo: 100 goccioline
+
+14
+00:01:30.500 --> 00:01:33.500
+1 metro cubo: 100 milioni di goccioline
+
+15
+00:01:35.500 --> 00:01:39.700
+Una cella di un modello di nube, larga 62,5 metri:
+24.000 miliardi di goccioline
+
+16
+00:01:39.900 --> 00:01:43.300
+Una nuvola intera ne contiene troppe
+per qualsiasi computer.
+
+17
+00:01:43.700 --> 00:01:48.100
+Perciò il modello segue solo alcune particelle,
+e ognuna ne rappresenta molte.
+
+18
+00:01:48.400 --> 00:01:53.000
+Ognuna è una super-gocciolina.
+× N dice quante particelle reali rappresenta.
+
+19
+00:01:53.300 --> 00:01:56.700
+128 super-goccioline rappresentano
+tutte le particelle della cella.
+
+20
+00:01:56.900 --> 00:02:00.800
+Ognuna si muove e cresce come una particella reale,
+e alcune gelano.
+
+21
+00:02:02.900 --> 00:02:06.200
+La stessa nuvola, in super-goccioline.
+
+22
+00:02:07.400 --> 00:02:12.800
+Che cosa memorizza il modello per ogni super-gocciolina?
+Un breve elenco di numeri.
+
+23
+00:02:13.000 --> 00:02:18.400
+La nostra è nata sotto la nuvola: una minuscola
+goccia salata con dentro un granello di polvere.
+
+24
+00:02:18.600 --> 00:02:23.800
+Nell’aria che sale, il vapore vi si condensa.
+Cresce fino a diventare una gocciolina di nube.
+
+25
+00:02:24.000 --> 00:02:27.800
+Nell’aria più secca, parte dell’acqua evapora.
+
+26
+00:02:28.000 --> 00:02:32.800
+Il suo granello di polvere fa gelare l’acqua a −15,12 °C.
+Lì diventa ghiaccio.
+
+27
+00:02:33.000 --> 00:02:38.800
+Il vapore costruisce un cristallo.
+Il modello ne conserva larghezza, altezza e densità.
+
+28
+00:02:39.000 --> 00:02:44.400
+Brinatura (riming): le goccioline gelano sul cristallo.
+Questo ne ha già catturate 2.700.
+
+29
+00:02:44.600 --> 00:02:49.800
+Due super-goccioline nella stessa cella.
+Il caso decide se i loro cristalli si urtano e si attaccano.
+
+30
+00:02:50.000 --> 00:02:54.600
+Se succede, i cristalli reali si uniscono a coppie,
+tante quante il numero più piccolo.
+
+31
+00:02:54.800 --> 00:03:00.400
+La nostra rappresenta ancora 365.618, ora coppie di
+cristalli. L’altra tiene il resto: 177.243.
+
+32
+00:03:00.600 --> 00:03:05.400
+Cadendo cattura goccioline, diventa graupel,
+fonde e cade come pioggia.
+
+33
+00:03:05.600 --> 00:03:09.800
+Da minuscola goccia a pioggia resta un’unica
+super-gocciolina. Cambiano solo i suoi numeri.
