@@ -15,6 +15,7 @@
 <title>Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control | Manhal Alhilali</title>
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control" />
+<meta name="author" content="Manhal Alhilali" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling." />
 <meta property="og:description" content="I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling." />
@@ -26,7 +27,7 @@
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-09-17T04:10:00+00:00","datePublished":"2026-09-17T04:10:00+00:00","description":"I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling.","headline":"Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control","mainEntityOfPage":{"@type":"WebPage","@id":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"},"url":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Manhal Alhilali"},"dateModified":"2026-09-17T04:10:00+00:00","datePublished":"2026-09-17T04:10:00+00:00","description":"I took part in the MS8 Cross-Project Workshop on Weather Prediction and Control, held at the University of Tokyo, Hongo Campus (Faculty of Engineering Bldg. No. 1) from 15–17 September 2026. The workshop is supported by the JST Moonshot R&amp;D Program (Grant Number JPMJMS2281), and brought the Moonshot Goal 8 projects together across three days of talks spanning tropical cyclones, the mathematics of weather control, decision-making, and atmospheric modeling.","headline":"Presented at the MS8 Cross-Project Workshop on Weather Prediction and Control","mainEntityOfPage":{"@type":"WebPage","@id":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"},"url":"https://imanhal.github.io/news/ms8-cross-project-workshop-2026/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -35,7 +36,7 @@
   <link rel="preload" as="image" href="/assets/img/background-optimized.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261221newsphoto">
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261222arabic">
   <link rel="stylesheet" href="/assets/css/vendors.min.css">
 
   <script>
@@ -550,6 +551,8 @@
     function setLang(choice) {
       // Reset DOM to English first so we don't translate Arabic into Japanese.
       revealWatcher.disconnect();
+      clearTimeout(revealTimer);  // a waiting pass would put the old language back
+      revealTimer = null;
       untranslate();
       try { localStorage.setItem('site-lang', choice); } catch (e) {}
       window.siteLang.apply(choice);
