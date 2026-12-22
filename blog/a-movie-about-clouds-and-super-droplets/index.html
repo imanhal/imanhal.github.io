@@ -47,7 +47,7 @@
   <link rel="preload" as="image" href="/assets/img/background-optimized.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261223film">
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261223panel">
   <link rel="stylesheet" href="/assets/css/vendors.min.css">
 
   <style>
@@ -640,6 +640,59 @@
   "contentUrl": "https://imanhal.github.io/assets/video/cloud-zoom/cloud-zoom-1080p.mp4"
 }
 </script>
+
+<script>
+  window.startFilm = function (video, wanted) {
+    /* Visitors who asked their device for less motion start the film themselves. */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.autoplay = false;
+      video.pause();
+      return;
+    }
+
+    var MOST_TRIES = 5;
+    var tries = 0;
+    var timer = 0;
+    function play() {
+      var playing = video.play();
+      if (playing) { playing.catch(function () {}); }
+    }
+
+    /* A phone can wait forever for a film whose first request was slow or got lost (it then shows 00:00).
+       Asking for the film again helps, as refreshing the page does. Each wait is longer than the last one. */
+    function askAgainAfter(ms) {
+      window.clearTimeout(timer);
+      if (video.readyState > 0 || tries >= MOST_TRIES) { return; }
+      timer = window.setTimeout(function () {
+        if (video.readyState > 0 || document.hidden || !wanted()) { return; }
+        tries += 1;
+        video.load();
+        play();
+        askAgainAfter(4000 * (tries + 1));
+      }, ms);
+    }
+    askAgainAfter(4000);
+    video.addEventListener('error', function () {
+      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { askAgainAfter(1000 * (tries + 1)); }
+    }, true);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { askAgainAfter(1500); }
+    });
+
+    /* A phone in low-power mode refuses to start a film by itself: then the first touch anywhere on the page starts it. */
+    var starters = ['touchend', 'click', 'keydown', 'pageshow'];
+    function start(e) {
+      if (e.target === video || !wanted()) { return; } /* the player's own buttons */
+      play();
+    }
+    starters.forEach(function (name) { window.addEventListener(name, start, { passive: true }); });
+    video.addEventListener('playing', function () {
+      starters.forEach(function (name) { window.removeEventListener(name, start); });
+    }, { once: true });
+    play();
+  };
+</script>
+
 <script>
   (function () {
     var root = document.documentElement;
@@ -655,24 +708,8 @@
     showSubtitles();
     new MutationObserver(showSubtitles).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
-    /* Phones in low-power mode refuse to start a film by themselves: then the first touch anywhere on the page
-       starts it. Visitors who asked their device for less motion start the film themselves. */
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.autoplay = false;
-      video.pause();
-    } else {
-      var starters = ['touchend', 'click', 'keydown', 'pageshow'];
-      var start = function (e) {
-        if (e && e.target === video) { return; } /* the player's own buttons */
-        var playing = video.play();
-        if (playing) { playing.catch(function () {}); }
-      };
-      starters.forEach(function (name) { window.addEventListener(name, start, { passive: true }); });
-      video.addEventListener('playing', function () {
-        starters.forEach(function (name) { window.removeEventListener(name, start); });
-      }, { once: true });
-      start();
-    }
+    window.startFilm(video, function () { return true; });
+    video.addEventListener('loadedmetadata', showSubtitles); /* a film that is asked for again forgets its subtitles */
 
     /* Black page: after three seconds without a sign of the visitor, while the film plays and most of it is in view. */
     var onScreen = false;
