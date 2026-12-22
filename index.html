@@ -670,34 +670,10 @@
       return;
     }
 
-    var MOST_TRIES = 5;
-    var tries = 0;
-    var timer = 0;
     function play() {
       var playing = video.play();
       if (playing) { playing.catch(function () {}); }
     }
-
-    /* A phone can wait forever for a film whose first request was slow or got lost (it then shows 00:00).
-       Asking for the film again helps, as refreshing the page does. Each wait is longer than the last one. */
-    function askAgainAfter(ms) {
-      window.clearTimeout(timer);
-      if (video.readyState > 0 || tries >= MOST_TRIES) { return; }
-      timer = window.setTimeout(function () {
-        if (video.readyState > 0 || document.hidden || !wanted()) { return; }
-        tries += 1;
-        video.load();
-        play();
-        askAgainAfter(4000 * (tries + 1));
-      }, ms);
-    }
-    askAgainAfter(4000);
-    video.addEventListener('error', function () {
-      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { askAgainAfter(1000 * (tries + 1)); }
-    }, true);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) { askAgainAfter(1500); }
-    });
 
     /* A phone in low-power mode refuses to start a film by itself: then the first touch anywhere on the page starts it. */
     var starters = ['touchend', 'click', 'keydown', 'pageshow'];

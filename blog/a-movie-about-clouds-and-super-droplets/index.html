@@ -611,23 +611,26 @@
   <video controls autoplay muted loop playsinline preload="metadata" width="1920" height="1080" poster="/assets/img/blog/cloud-zoom/poster.webp" aria-label="A Movie About Clouds and Super-Droplets">
     <source src="/assets/video/cloud-zoom/cloud-zoom-720p.mp4" type="video/mp4" media="(max-width: 47.99em)">
     <source src="/assets/video/cloud-zoom/cloud-zoom-1080p.mp4" type="video/mp4">
-    <track kind="subtitles" srclang="en" label="English" src="/assets/video/cloud-zoom/en.vtt">
-    <track kind="subtitles" srclang="ja" label="日本語" src="/assets/video/cloud-zoom/ja.vtt">
-    <track kind="subtitles" srclang="ar" label="العربية" src="/assets/video/cloud-zoom/ar.vtt">
-    <track kind="subtitles" srclang="zh-CN" label="简体中文" src="/assets/video/cloud-zoom/zh-CN.vtt">
-    <track kind="subtitles" srclang="zh-TW" label="繁體中文" src="/assets/video/cloud-zoom/zh-TW.vtt">
-    <track kind="subtitles" srclang="ko" label="한국어" src="/assets/video/cloud-zoom/ko.vtt">
-    <track kind="subtitles" srclang="hi" label="हिन्दी" src="/assets/video/cloud-zoom/hi.vtt">
-    <track kind="subtitles" srclang="id" label="Bahasa Indonesia" src="/assets/video/cloud-zoom/id.vtt">
-    <track kind="subtitles" srclang="ms" label="Bahasa Melayu" src="/assets/video/cloud-zoom/ms.vtt">
-    <track kind="subtitles" srclang="my" label="မြန်မာ" src="/assets/video/cloud-zoom/my.vtt">
-    <track kind="subtitles" srclang="fr" label="Français" src="/assets/video/cloud-zoom/fr.vtt">
-    <track kind="subtitles" srclang="de" label="Deutsch" src="/assets/video/cloud-zoom/de.vtt">
-    <track kind="subtitles" srclang="es" label="Español" src="/assets/video/cloud-zoom/es.vtt">
-    <track kind="subtitles" srclang="it" label="Italiano" src="/assets/video/cloud-zoom/it.vtt">
-    <track kind="subtitles" srclang="pl" label="Polski" src="/assets/video/cloud-zoom/pl.vtt">
   </video>
 </figure>
+
+<template id="film-subtitles">
+  <track kind="subtitles" srclang="und" data-lang="en" label="English" src="/assets/video/cloud-zoom/en.vtt">
+  <track kind="subtitles" srclang="ja" data-lang="ja" label="日本語" src="/assets/video/cloud-zoom/ja.vtt">
+  <track kind="subtitles" srclang="ar" data-lang="ar" label="العربية" src="/assets/video/cloud-zoom/ar.vtt">
+  <track kind="subtitles" srclang="zh-CN" data-lang="zh-CN" label="简体中文" src="/assets/video/cloud-zoom/zh-CN.vtt">
+  <track kind="subtitles" srclang="zh-TW" data-lang="zh-TW" label="繁體中文" src="/assets/video/cloud-zoom/zh-TW.vtt">
+  <track kind="subtitles" srclang="ko" data-lang="ko" label="한국어" src="/assets/video/cloud-zoom/ko.vtt">
+  <track kind="subtitles" srclang="hi" data-lang="hi" label="हिन्दी" src="/assets/video/cloud-zoom/hi.vtt">
+  <track kind="subtitles" srclang="id" data-lang="id" label="Bahasa Indonesia" src="/assets/video/cloud-zoom/id.vtt">
+  <track kind="subtitles" srclang="ms" data-lang="ms" label="Bahasa Melayu" src="/assets/video/cloud-zoom/ms.vtt">
+  <track kind="subtitles" srclang="my" data-lang="my" label="မြန်မာ" src="/assets/video/cloud-zoom/my.vtt">
+  <track kind="subtitles" srclang="fr" data-lang="fr" label="Français" src="/assets/video/cloud-zoom/fr.vtt">
+  <track kind="subtitles" srclang="de" data-lang="de" label="Deutsch" src="/assets/video/cloud-zoom/de.vtt">
+  <track kind="subtitles" srclang="es" data-lang="es" label="Español" src="/assets/video/cloud-zoom/es.vtt">
+  <track kind="subtitles" srclang="it" data-lang="it" label="Italiano" src="/assets/video/cloud-zoom/it.vtt">
+  <track kind="subtitles" srclang="pl" data-lang="pl" label="Polski" src="/assets/video/cloud-zoom/pl.vtt">
+</template>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -650,34 +653,10 @@
       return;
     }
 
-    var MOST_TRIES = 5;
-    var tries = 0;
-    var timer = 0;
     function play() {
       var playing = video.play();
       if (playing) { playing.catch(function () {}); }
     }
-
-    /* A phone can wait forever for a film whose first request was slow or got lost (it then shows 00:00).
-       Asking for the film again helps, as refreshing the page does. Each wait is longer than the last one. */
-    function askAgainAfter(ms) {
-      window.clearTimeout(timer);
-      if (video.readyState > 0 || tries >= MOST_TRIES) { return; }
-      timer = window.setTimeout(function () {
-        if (video.readyState > 0 || document.hidden || !wanted()) { return; }
-        tries += 1;
-        video.load();
-        play();
-        askAgainAfter(4000 * (tries + 1));
-      }, ms);
-    }
-    askAgainAfter(4000);
-    video.addEventListener('error', function () {
-      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { askAgainAfter(1000 * (tries + 1)); }
-    }, true);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) { askAgainAfter(1500); }
-    });
 
     /* A phone in low-power mode refuses to start a film by itself: then the first touch anywhere on the page starts it. */
     var starters = ['touchend', 'click', 'keydown', 'pageshow'];
@@ -700,16 +679,22 @@
     var video = film.querySelector('video');
 
     /* The subtitles follow the language of the page, English if there are none in it. */
+    var tracks = Array.from(document.getElementById('film-subtitles').content.querySelectorAll('track'));
     function showSubtitles() {
-      var tracks = Array.from(video.textTracks);
-      var lang = tracks.some(function (t) { return t.language === root.lang; }) ? root.lang : 'en';
-      tracks.forEach(function (t) { t.mode = t.language === lang ? 'showing' : 'disabled'; });
+      var lang = tracks.some(function (t) { return t.dataset.lang === root.lang; }) ? root.lang : 'en';
+      tracks.forEach(function (t) { t.track.mode = t.dataset.lang === lang ? 'showing' : 'disabled'; });
     }
-    showSubtitles();
-    new MutationObserver(showSubtitles).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    function addSubtitles() {
+      tracks.forEach(function (t) { video.appendChild(t); });
+      showSubtitles();
+      /* Safari makes its own choice shortly after files are added; after that a visitor's choice in the player stays. */
+      video.textTracks.addEventListener('change', showSubtitles);
+      window.setTimeout(function () { video.textTracks.removeEventListener('change', showSubtitles); }, 2000);
+      new MutationObserver(showSubtitles).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    }
+    if (video.readyState > 0) { addSubtitles(); } else { video.addEventListener('loadedmetadata', addSubtitles, { once: true }); }
 
     window.startFilm(video, function () { return true; });
-    video.addEventListener('loadedmetadata', showSubtitles); /* a film that is asked for again forgets its subtitles */
 
     /* Black page: after three seconds without a sign of the visitor, while the film plays and most of it is in view. */
     var onScreen = false;
