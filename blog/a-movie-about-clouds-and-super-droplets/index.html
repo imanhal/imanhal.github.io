@@ -47,7 +47,7 @@
   <link rel="preload" as="image" href="/assets/img/background-optimized.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261223panel">
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261224voice2">
   <link rel="stylesheet" href="/assets/css/vendors.min.css">
 
   <style>
@@ -609,7 +609,7 @@
 
 <figure class="film" id="film">
   <video controls autoplay muted loop playsinline preload="metadata" width="1920" height="1080" poster="/assets/img/blog/cloud-zoom/poster.webp" aria-label="A Movie About Clouds and Super-Droplets">
-    <source src="/assets/video/cloud-zoom/cloud-zoom-720p.mp4" type="video/mp4" media="(max-width: 47.99em)">
+    <source src="/assets/video/cloud-zoom/cloud-zoom-720p.mp4" type="video/mp4" media="(max-width: 47.99em), (hover: none)">
     <source src="/assets/video/cloud-zoom/cloud-zoom-1080p.mp4" type="video/mp4">
   </video>
 </figure>
@@ -672,6 +672,178 @@
   };
 </script>
 
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var film = document.querySelector('.film video');
+    var folder = "/assets/video/cloud-zoom/";
+    var small = "/assets/video/cloud-zoom/cloud-zoom-720p";
+    var voices = ["en","ja","ar"];
+    var voiceInside = window.matchMedia(film.querySelector('source').media).matches;
+
+    function language() { return voices.indexOf(root.lang) < 0 ? 'en' : root.lang; }
+    function play() {
+      var playing = film.play();
+      if (playing) {
+        playing.catch(function (e) {
+          if (e.name === 'NotAllowedError' && !film.muted) { film.muted = true; play(); }
+        });
+      }
+    }
+
+    /* ---- Phones and tablets: another language is another film file, which goes on at the same place. ---- */
+    var file = small + '.mp4';
+    var back = null;
+    function setFile() {
+      var next = small + (language() === 'en' ? '' : '.' + language()) + '.mp4';
+      if (next === file) { return; }
+      file = next;
+      back = back || { at: film.currentTime, play: !film.paused || (film.autoplay && film.readyState < 3) };
+      film.autoplay = false;
+      film.querySelectorAll('track').forEach(function (t) { t.remove(); }); /* an iPhone refuses a new file that has them */
+      film.src = file;
+      if (back.play) { play(); }
+    }
+    film.addEventListener('loadedmetadata', function () {
+      if (!back) { return; }
+      if (back.at) { film.currentTime = back.at; }
+      if (back.play) { play(); }
+      back = null;
+    });
+
+    /* ---- Computers: the voice is a sound file of its own. The film leads and the sound follows: play, pause, jumps, speed,
+       loading breaks. ---- */
+    var sound = new Audio(); /* one player for all languages: Safari allows sound only for a player it knows from a click */
+    var on = false; /* loaded only when the visitor can hear it */
+
+    function setVoice() {
+      var next = folder + language() + '.m4a';
+      if (!on || sound.getAttribute('src') === next) { return; }
+      stop();
+      sound.src = next;
+      sound.load();
+    }
+    function prepare() {
+      if (voiceInside || on) { return; }
+      on = true;
+      setVoice();
+    }
+
+    var ENOUGH = 0.15; /* seconds apart that nobody notices: a narrator has no lips to see */
+    var ahead = { load: 0.1, start: 0.1, jump: 0.2 }; /* a sound needs a moment to start; learned below for each browser */
+    var kind = 'load', since = 0, readings = [];
+    var place = -1, moved = 0; /* where the film was last seen, and when it last moved */
+    var wanted = false; /* should the sound play now? */
+
+    function running() { return !film.paused && !film.ended && !film.seeking && film.readyState > 2; }
+    function stop() {
+      wanted = false;
+      sound.pause();
+    }
+    function jump(how) {
+      kind = how; since = performance.now(); readings = [];
+      sound.playbackRate = film.playbackRate;
+      sound.currentTime = film.currentTime + ahead[how] * film.playbackRate;
+    }
+    function follow(event) {
+      if (!on) { return; }
+      var now = performance.now(), t = film.currentTime, speed = film.playbackRate;
+      var moves = t !== place && (event.target === sound || event.type === 'timeupdate');
+      if (moves || (event.target === film && event.type !== 'timeupdate')) { place = t; moved = now; }
+      if (!running() || now - moved > 600) { stop(); return; } /* paused, loading, or halted by the browser in a hidden tab */
+      if (sound.readyState < 1 || t + speed >= sound.duration) { return; }
+      if (sound.paused) {
+        /* The play and pause keys of a keyboard, headphones or a lock screen reach the sound: pass them on to the film. */
+        if (wanted && !sound.ended) { film.pause(); return; }
+        if (!moves) { return; } /* the film is ready, but its picture stands still */
+        jump(sound.readyState > 2 ? 'start' : 'load');
+        wanted = true;
+        sound.play().catch(function () { if (sound.paused) { wanted = false; } });
+        return;
+      }
+      if (sound.playbackRate !== speed) { jump('jump'); return; }
+      if (sound.seeking || sound.readyState < 3) { since = now; readings = []; return; }
+
+      /* The sound loaded slowly and the film went on. */
+      if (Math.abs(sound.currentTime - t) > 1 && now - since > 200) { jump('jump'); return; }
+
+      /* Browsers need a moment until they report a steady place. Correct only then, with one jump, and learn from it. */
+      readings.push([now, sound.currentTime - t]);
+      while (readings[0][0] < now - 1000) { readings.shift(); }
+      var all = readings.map(function (r) { return r[1]; });
+      var low = Math.min.apply(null, all), high = Math.max.apply(null, all), apart = (low + high) / 2;
+      if (now - since < 1000 || high - low > 0.08) { return; }
+      if (Math.abs(apart) > ENOUGH) {
+        ahead[kind] = Math.min(1, Math.max(0, ahead[kind] - apart / speed));
+        jump('jump');
+      }
+    }
+    if (voiceInside) {
+      setFile();
+    } else {
+      ['playing', 'pause', 'waiting', 'seeking', 'seeked', 'ratechange', 'ended', 'timeupdate'].forEach(function (name) {
+        film.addEventListener(name, follow);
+      });
+      ['loadedmetadata', 'canplay', 'seeked', 'pause', 'timeupdate'].forEach(function (name) { sound.addEventListener(name, follow); });
+      sound.addEventListener('error', stop);
+      sound.addEventListener('play', function () {
+        if (!wanted && !sound.paused && film.paused) { film.play(); }
+      });
+      /* The speaker button and the volume of the player are those of the voice. */
+      sound.muted = film.muted;
+      film.addEventListener('volumechange', function () {
+        sound.volume = film.volume;
+        sound.muted = film.muted;
+        if (!film.muted) { prepare(); }
+      });
+    }
+    new MutationObserver(voiceInside ? setFile : setVoice).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+    /* ---- Sound on by default: at once if the browser allows it, otherwise at the visitor's first click, tap or key. ---- */
+    var firsts = ['touchstart', 'touchmove', 'touchend', 'click', 'keydown'];
+    var scrolls = false;
+    var asked = false;
+
+    function finish() { firsts.forEach(function (name) { window.removeEventListener(name, first, true); }); }
+    function soundOn(playing) {
+      asked = false;
+      if (!film.muted) { finish(); return; } /* the visitor was faster, with the speaker button */
+      film.muted = false;
+      window.setTimeout(function () {
+        if (playing && film.paused) { film.muted = true; play(); return; } /* refused: wait for the next click */
+        finish();
+      }, 100);
+    }
+    function first(e) {
+      if (e.type === 'touchstart') { scrolls = false; return; }
+      if (e.type === 'touchmove') { scrolls = true; return; }
+      if (asked || (e.type === 'touchend' && scrolls)) { return; }
+      if (e.type === 'keydown' && (e.key === 'Escape' || e.metaKey || e.ctrlKey || e.altKey)) { return; }
+      if (e.target.closest && e.target.closest('a[href]')) { return; } /* on the way to another page */
+      prepare();
+      var playing = !film.paused;
+      if (e.target !== film) { soundOn(playing); return; }
+
+      /* A click on the picture would pause the film: the first one only brings the sound. The player's buttons, along the edges
+         of the picture, work as always, so wait until they have done their work. */
+      var box = film.getBoundingClientRect();
+      var picture = e.type === 'click' && e.clientY > box.top + 60 && e.clientY < box.bottom - 90;
+      if (picture && playing) { e.preventDefault(); }
+      asked = true;
+      window.setTimeout(function () {
+        if (picture && playing && film.paused) { play(); }
+        soundOn(!film.paused);
+      }, 350);
+    }
+    firsts.forEach(function (name) { window.addEventListener(name, first, { capture: true, passive: name !== 'click' }); });
+
+    /* A moment of silence shows whether the browser allows sound now, without a risk for the film. */
+    var silence = new Audio('data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA' + 'gICA'.repeat(133));
+    silence.play().then(function () { soundOn(!film.paused); }, function () {});
+  })();
+</script>
+
 <script>
   (function () {
     var root = document.documentElement;
@@ -679,20 +851,25 @@
     var video = film.querySelector('video');
 
     /* The subtitles follow the language of the page, English if there are none in it. */
-    var tracks = Array.from(document.getElementById('film-subtitles').content.querySelectorAll('track'));
+    var tracks = [];
     function showSubtitles() {
       var lang = tracks.some(function (t) { return t.dataset.lang === root.lang; }) ? root.lang : 'en';
       tracks.forEach(function (t) { t.track.mode = t.dataset.lang === lang ? 'showing' : 'disabled'; });
     }
     function addSubtitles() {
+      if (video.querySelector('track')) { return; }
+      /* New elements for each film file: with used ones Safari waits forever for subtitles that it has already loaded. */
+      var copy = document.importNode(document.getElementById('film-subtitles').content, true);
+      tracks = Array.from(copy.querySelectorAll('track'));
       tracks.forEach(function (t) { video.appendChild(t); });
       showSubtitles();
       /* Safari makes its own choice shortly after files are added; after that a visitor's choice in the player stays. */
       video.textTracks.addEventListener('change', showSubtitles);
       window.setTimeout(function () { video.textTracks.removeEventListener('change', showSubtitles); }, 2000);
-      new MutationObserver(showSubtitles).observe(root, { attributes: true, attributeFilter: ['lang'] });
     }
-    if (video.readyState > 0) { addSubtitles(); } else { video.addEventListener('loadedmetadata', addSubtitles, { once: true }); }
+    if (video.readyState > 0) { addSubtitles(); }
+    video.addEventListener('loadedmetadata', addSubtitles); /* also when film-sound.html changes the file */
+    new MutationObserver(showSubtitles).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
     window.startFilm(video, function () { return true; });
 
