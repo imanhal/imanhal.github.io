@@ -679,10 +679,17 @@
     var film = document.querySelector('.film video');
     var folder = "/assets/video/cloud-zoom/";
     var small = "/assets/video/cloud-zoom/cloud-zoom-720p";
-    var voices = ["en","ja","ar"];
-    var voiceInside = window.matchMedia(film.querySelector('source').media).matches;
+    var large = "/assets/video/cloud-zoom/cloud-zoom-1080p.mp4";
+    var voices = ["en","ja","ar","de","fr","es","it","pl","hi","ko","zh-CN","zh-TW"];
+    var phoneVoices = ["en","ja","ar"];
+    var phone = window.matchMedia(film.querySelector('source').media).matches;
+    var together = true; /* can this phone play a film and a sound file at the same time? */
 
-    function language() { return voices.indexOf(root.lang) < 0 ? 'en' : root.lang; }
+    function language() {
+      var known = phone && !together ? phoneVoices : voices;
+      return known.indexOf(root.lang) < 0 ? 'en' : root.lang;
+    }
+    function voiceInside() { return phone && phoneVoices.indexOf(language()) >= 0; }
     function play() {
       var playing = film.play();
       if (playing) {
@@ -692,12 +699,12 @@
       }
     }
 
-    /* ---- Phones and tablets: another language is another film file, which goes on at the same place. ---- */
+    /* ---- Phones and tablets: another language can be another film file, which goes on at the same place. ---- */
     var file = small + '.mp4';
     var back = null;
     function setFile() {
-      var next = small + (language() === 'en' ? '' : '.' + language()) + '.mp4';
-      if (next === file) { return; }
+      var next = voiceInside() ? small + (language() === 'en' ? '' : '.' + language()) + '.mp4' : large;
+      if (!phone || next === file) { return; }
       file = next;
       back = back || { at: film.currentTime, play: !film.paused || (film.autoplay && film.readyState < 3) };
       film.autoplay = false;
@@ -712,21 +719,26 @@
       back = null;
     });
 
-    /* ---- Computers: the voice is a sound file of its own. The film leads and the sound follows: play, pause, jumps, speed,
-       loading breaks. ---- */
+    /* ---- The voice as a sound file of its own. The film leads and the sound follows: play, pause, jumps, speed, loading
+       breaks. ---- */
     var sound = new Audio(); /* one player for all languages: Safari allows sound only for a player it knows from a click */
     var on = false; /* loaded only when the visitor can hear it */
 
     function setVoice() {
-      var next = folder + language() + '.m4a';
-      if (!on || sound.getAttribute('src') === next) { return; }
+      var next = voiceInside() ? '' : folder + language() + '.m4a';
+      if (!on || (sound.getAttribute('src') || '') === next) { return; }
       stop();
-      sound.src = next;
+      if (next) { sound.src = next; } else { sound.removeAttribute('src'); }
       sound.load();
     }
     function prepare() {
-      if (voiceInside || on) { return; }
+      if (on) { return; }
       on = true;
+      if (voiceInside()) { sound.load(); } /* nothing to load yet, but the phone remembers the touch for a later language */
+      setVoice();
+    }
+    function setLanguage() {
+      setFile();
       setVoice();
     }
 
@@ -735,6 +747,19 @@
     var kind = 'load', since = 0, readings = [];
     var place = -1, moved = 0; /* where the film was last seen, and when it last moved */
     var wanted = false; /* should the sound play now? */
+    var began = -9999, clashes = 0; /* when the film or the sound last started, and how often one of them stopped the other */
+
+    /* Some phones may allow only one player at a time. Then the film stops when the sound starts, or the sound when the film
+       starts. After the second time: the film with the English voice inside, and the subtitles stay in the visitor's language. */
+    function clash() {
+      clashes += 1;
+      stop();
+      if (clashes > 1) {
+        together = false;
+        setLanguage();
+      }
+      if (film.paused) { play(); }
+    }
 
     function running() { return !film.paused && !film.ended && !film.seeking && film.readyState > 2; }
     function stop() {
@@ -747,19 +772,31 @@
       sound.currentTime = film.currentTime + ahead[how] * film.playbackRate;
     }
     function follow(event) {
-      if (!on) { return; }
+      if (!on || back || !sound.getAttribute('src')) { return; }
       var now = performance.now(), t = film.currentTime, speed = film.playbackRate;
       var moves = t !== place && (event.target === sound || event.type === 'timeupdate');
       if (moves || (event.target === film && event.type !== 'timeupdate')) { place = t; moved = now; }
+      if (event.type === 'playing' || event.type === 'volumechange') { began = now; }
+      if (phone && film.paused && wanted && now - began < 500) { clash(); return; }
       if (!running() || now - moved > 600) { stop(); return; } /* paused, loading, or halted by the browser in a hidden tab */
+      /* The voice is paused in its last half second, which is silent, and never reaches its end: if the film starts again at that
+         moment, Safari takes the wrong length for the sound and it stays silent. */
+      if (!sound.paused && sound.duration - sound.currentTime < 0.5 * speed) { stop(); return; }
       if (sound.readyState < 1 || t + speed >= sound.duration) { return; }
       if (sound.paused) {
         /* The play and pause keys of a keyboard, headphones or a lock screen reach the sound: pass them on to the film. */
-        if (wanted && !sound.ended) { film.pause(); return; }
+        if (wanted && !sound.ended) {
+          if (phone && now - began < 1500) { clash(); } else { film.pause(); }
+          return;
+        }
         if (!moves) { return; } /* the film is ready, but its picture stands still */
         jump(sound.readyState > 2 ? 'start' : 'load');
         wanted = true;
-        sound.play().catch(function () { if (sound.paused) { wanted = false; } });
+        began = now;
+        sound.play().catch(function (e) {
+          if (sound.paused) { wanted = false; }
+          if (phone && e.name === 'NotAllowedError') { clash(); }
+        });
         return;
       }
       if (sound.playbackRate !== speed) { jump('jump'); return; }
@@ -779,26 +816,27 @@
         jump('jump');
       }
     }
-    if (voiceInside) {
-      setFile();
-    } else {
-      ['playing', 'pause', 'waiting', 'seeking', 'seeked', 'ratechange', 'ended', 'timeupdate'].forEach(function (name) {
-        film.addEventListener(name, follow);
-      });
-      ['loadedmetadata', 'canplay', 'seeked', 'pause', 'timeupdate'].forEach(function (name) { sound.addEventListener(name, follow); });
-      sound.addEventListener('error', stop);
-      sound.addEventListener('play', function () {
-        if (!wanted && !sound.paused && film.paused) { film.play(); }
-      });
-      /* The speaker button and the volume of the player are those of the voice. */
+    ['playing', 'pause', 'waiting', 'seeking', 'seeked', 'ratechange', 'ended', 'timeupdate'].forEach(function (name) {
+      film.addEventListener(name, follow);
+    });
+    ['loadedmetadata', 'canplay', 'seeked', 'pause', 'timeupdate'].forEach(function (name) { sound.addEventListener(name, follow); });
+    sound.addEventListener('error', stop);
+    sound.addEventListener('ended', function () { /* it did reach its end, in a slow hidden tab: load it again, for the right length */
+      stop();
+      sound.load();
+    });
+    sound.addEventListener('play', function () {
+      if (!wanted && !sound.paused && film.paused) { film.play(); }
+    });
+    /* The speaker button and the volume of the player are those of the voice. */
+    sound.muted = film.muted;
+    film.addEventListener('volumechange', function () {
+      sound.volume = film.volume;
       sound.muted = film.muted;
-      film.addEventListener('volumechange', function () {
-        sound.volume = film.volume;
-        sound.muted = film.muted;
-        if (!film.muted) { prepare(); }
-      });
-    }
-    new MutationObserver(voiceInside ? setFile : setVoice).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      if (!film.muted) { prepare(); }
+    });
+    setFile();
+    new MutationObserver(setLanguage).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
     /* ---- Sound on by default: at once if the browser allows it, otherwise at the visitor's first click, tap or key. ---- */
     var firsts = ['touchstart', 'touchmove', 'touchend', 'click', 'keydown'];
